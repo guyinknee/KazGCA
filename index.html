@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Kazakhstan Geochemical Atlas — Prototype v0</title>
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+  <!-- App CSS (Claude-style: clean, calm, sharp) -->
+  <link rel="stylesheet" href="./main.css"/>
+  <link rel="stylesheet" href="./map.css"/>
+  <link rel="stylesheet" href="./results.css"/>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">KazGCA</div>
+        <div class="brand-text">
+          <div class="brand-title">Kazakhstan Geochemical Atlas</div>
+          <div class="brand-sub">Prototype v0 • Field click → fingerprint charts</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="stage">
+      <div id="kazakhstan-map" class="map"></div>
+
+      <!-- Module switch (top-left, static, clever) -->
+      <div class="module-dock" role="navigation" aria-label="Atlas modules">
+        <div class="dock-title">Modules</div>
+        <button class="dock-btn active" data-module="oil" title="Oil geochemical atlas">
+          <span class="dot dot-oil"></span> Oil
+        </button>
+        <button class="dock-btn" data-module="gas" title="Associated gas atlas (prototype placeholder)">
+          <span class="dot dot-gas"></span> Associated Gas
+        </button>
+        <button class="dock-btn" data-module="core" title="Core atlas (prototype placeholder)">
+          <span class="dot dot-core"></span> Core
+        </button>
+        <button class="dock-btn" data-module="water" title="Formation water atlas (prototype placeholder)">
+          <span class="dot dot-water"></span> Formation Water
+        </button>
+
+        <div class="dock-divider"></div>
+
+        <div class="dock-row">
+          <button class="dock-mini" id="dock-fit">Fit</button>
+          <button class="dock-mini" id="dock-reset">Reset</button>
+        </div>
+      </div>
+
+      <!-- Floating popup card (Chart.js) -->
+      <div class="info-card" id="info-card" style="display:none;">
+        <div class="info-card__hdr">
+          <div class="info-card__title" id="card-title">Field</div>
+          <button class="icon-x" id="card-close" aria-label="Close">×</button>
+        </div>
+        <div class="info-card__meta" id="card-meta"></div>
+
+        <div class="info-card__section">
+          <div class="section-title">Aromatic fingerprint (normalized ratios)</div>
+          <div class="chart-box">
+            <canvas id="radarChart" aria-label="Radar chart"></canvas>
+          </div>
+        </div>
+
+        <div class="info-card__section">
+          <div class="section-title">Aromatic composition (average intensities)</div>
+          <div class="chart-box chart-box--short">
+            <canvas id="barChart" aria-label="Bar chart"></canvas>
+          </div>
+        </div>
+
+        <div class="info-card__footer" id="card-footer"></div>
+      </div>
+
+      <!-- Map controls (minimal) -->
+      <div class="map-controls">
+        <div class="control-group">
+          <button class="control-btn" id="zoom-in-btn" title="Zoom In">+</button>
+          <button class="control-btn" id="zoom-out-btn" title="Zoom Out">−</button>
+          <button class="control-btn" id="reset-view-btn" title="Reset View">⌂</button>
+        </div>
+      </div>
+
+      <!-- Subtle toast -->
+      <div class="toast" id="toast" style="display:none;"></div>
+    </main>
+  </div>
+
+  <!-- Data + App JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="./data.js"></script>
+  <script src="./layersConfig.js"></script>
+  <script src="./mapManager.js"></script>
+</body>
+</html>

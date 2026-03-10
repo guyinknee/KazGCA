@@ -1,0 +1,109 @@
+
+.map{ position:absolute; inset:0; }
+
+.map-controls{
+  position:absolute; top:16px; right:16px;
+  z-index: 1000;
+}
+.control-group{
+  background: rgba(255,255,255,.92);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow:hidden;
+}
+.control-btn{
+  width:42px; height:42px;
+  border:0; background:transparent;
+  font-size:16px; cursor:pointer;
+}
+.control-btn:hover{ background: rgba(15,23,42,.05); }
+.control-btn:not(:last-child){ border-bottom:1px solid rgba(15,23,42,.08); }
+
+/* Module dock (top-left) */
+.module-dock{
+  position:absolute;
+  top:16px; left:16px;
+  z-index: 1000;
+  width: 220px;
+  padding: 12px;
+  background: rgba(255,255,255,.92);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+.dock-title{
+  font-size:12px;
+  color: var(--muted);
+  font-weight: 650;
+  margin-bottom: 10px;
+  letter-spacing: .2px;
+}
+.dock-btn{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding: 10px 10px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(15,23,42,.10);
+  background: rgba(255,255,255,.8);
+  font-size: 13px;
+  font-weight: 650;
+  cursor:pointer;
+  transition: transform .08s ease, background .15s ease, border-color .15s ease;
+}
+.dock-btn:hover{ background: rgba(15,23,42,.03); transform: translateY(-1px); }
+.dock-btn.active{
+  background: rgba(15,23,42,.04);
+  border-color: rgba(15,23,42,.18);
+}
+.dot{ width:10px; height:10px; border-radius: 999px; display:inline-block; }
+.dot-oil{ background: var(--oil); }
+.dot-gas{ background: var(--gas); }
+.dot-core{ background: var(--core); }
+.dot-water{ background: var(--water); }
+
+.dock-divider{
+  height:1px; background: rgba(15,23,42,.10);
+  margin: 10px 0;
+}
+.dock-mini{
+  width: 48%;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(15,23,42,.10);
+  background: rgba(255,255,255,.85);
+  font-weight: 650;
+  cursor:pointer;
+}
+#dock-fit{ margin-right: 4%; }
+.dock-mini:hover{ background: rgba(15,23,42,.03); }
+
+/* Leaflet marker aesthetic */
+.leaflet-container{ background:#e9eef7; }
+.field-marker{
+  width: 14px; height: 14px;
+  border-radius: 999px;
+  border: 2px solid rgba(255,255,255,.95);
+  box-shadow: 0 6px 14px rgba(0,0,0,.22);
+}
+.field-marker.oil{ background: var(--oil); }
+.field-marker.gas{ background: var(--gas); }
+.field-marker.core{ background: var(--core); }
+.field-marker.water{ background: var(--water); }
+
+/* Toast */
+.toast{
+  position:absolute; bottom:18px; left:50%;
+  transform: translateX(-50%);
+  z-index: 1200;
+  padding: 10px 12px;
+  border-radius: 999px;
+  background: rgba(15,23,42,.90);
+  color: white;
+  font-size: 12px;
+  box-shadow: var(--shadow);
+}
